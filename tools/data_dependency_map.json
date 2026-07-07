@@ -1,0 +1,23 @@
+{
+  "PAY": {
+    "repo": "payments-api",
+    "language": "python",
+    "owner_team": "payments",
+    "depends_on": ["shared-auth-lib", "billing-events-schema"],
+    "consumed_by": ["billing-worker", "checkout-api"]
+  },
+  "BILL": {
+    "repo": "billing-worker",
+    "language": "python",
+    "owner_team": "payments",
+    "depends_on": ["billing-events-schema"],
+    "consumed_by": []
+  },
+  "CHK": {
+    "repo": "checkout-api",
+    "language": "typescript",
+    "owner_team": "storefront",
+    "depends_on": ["payments-api", "shared-auth-lib"],
+    "consumed_by": []
+  }
+}

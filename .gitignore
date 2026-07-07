@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Env & secrets
+.env
+*.env
+
+# Runtime output
+.tmp/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Claude Code internals
+.claude/
+
+# macOS
+.DS_Store

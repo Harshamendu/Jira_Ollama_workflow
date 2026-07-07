@@ -1,0 +1,12 @@
+{
+  "issue": {
+    "key": "PAY-123",
+    "fields": {
+      "project": {"key": "PAY"},
+      "issuetype": {"name": "Story"},
+      "labels": ["ai-eligible"],
+      "summary": "Add idempotency key support to charge endpoint",
+      "description": "Context:\nThe /charges endpoint currently allows duplicate charges if a client retries after a timeout.\n\nAcceptance Criteria:\n- Accepts an Idempotency-Key header\n- Duplicate keys within 24h return the original response instead of creating a new charge\n\nImplementation Notes:\n- Store idempotency keys in the existing Redis cache with a 24h TTL\n- Key format: idem:{merchant_id}:{idempotency_key}\n\nTesting Notes:\n- Add unit tests for duplicate key within window and after expiry\n- No changes needed to billing-worker"
+    }
+  }
+}
